@@ -1,0 +1,23 @@
+
+import { fromNodeHeaders } from "better-auth/node";
+import { auth } from "../lib/auth";
+
+
+export const requireAuth = async (req, res, next) => {
+
+  const session = await auths.api.getSession({
+    headers: fromNodeHeaders(req.headers),
+  });
+
+  if (!session) {
+    
+    return res.status(401).json({
+      error: "Acesso negado. Por favor, faça login.",
+    });
+  }
+ 
+  req.user = session.user;
+  req.session = session.session;
+
+  next();
+};
